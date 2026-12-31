@@ -1,0 +1,20 @@
+{
+  "name": "ai-dental-front-desk",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A dental clinic website whose AI front desk answers from live clinic data and takes appointment requests, built with TensorPass AI Connect and MCP.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tensorpass/aiconnect": "^0.1.30",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bright Smile Dental: ask the front desk</title>
+    <meta name="description" content="A demo dental clinic whose AI front desk answers from live clinic data and takes appointment requests." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@tensorpass/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://openrouter.ai https://plan.tensorpass.app ws://127.0.0.1:47760 ws://127.0.0.1:47761 ws://127.0.0.1:47762 ws://127.0.0.1:47763 ws://127.0.0.1:47764 ws://127.0.0.1:47765 ws://127.0.0.1:47766 ws://127.0.0.1:47767 ws://127.0.0.1:47768 ws://127.0.0.1:47769; base-uri 'none'; form-action 'none'" />
+    <link rel="mcp" href="/mcp/server-card" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b5d46'/%3E%3Cpath d='M8 14c0 7 4 10 8 10s8-3 8-10' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- app.js gives the chat its settings, then the elements script draws it. Both wait for the page. -->
+    <script type="module" src="/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.30/dist/aiconnect-elements.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#front-desk">Skip to the front desk chat</a>
+    <header class="bar">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M8 14c0 7 4 10 8 10s8-3 8-10" /></svg>
+        Bright Smile Dental
+      </a>
+      <nav aria-label="Page">
+        <a href="#prices">Prices</a>
+        <a href="#visit">Hours and visits</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <p class="status" id="status"></p>
+          <h1>Ask the front desk, day or night.</h1>
+          <p class="lead">Get a price, find an open time and request an appointment in one chat. Reception confirms by phone.</p>
+          <svg class="arch" id="arch" viewBox="0 0 520 250" aria-hidden="true"></svg>
+        </div>
+        <div class="desk" id="front-desk">
+          <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Front desk" credit
+            intro="Hello! I can help with prices, opening hours and appointments."
+            placeholder="Ask about a price or a time"
+            suggestions='["How much is a cleaning?", "My tooth hurts. What is the earliest visit?", "Any time free on Saturday?"]'>
+            <p slot="footer" class="chat-note">Demo clinic: use a made-up name and number, and leave out health details.</p>
+          </aiconnect-chat>
+          <noscript><p class="chat-note">The front desk chat needs JavaScript.</p></noscript>
+        </div>
+      </section>
+
+      <section id="prices" class="prices" aria-labelledby="prices-title">
+        <div class="section-head">
+          <h2 id="prices-title">Prices</h2>
+          <p>Starting prices. The dentist confirms the final price before any treatment.</p>
+        </div>
+        <ul id="price-list"></ul>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-title">
+        <div>
+          <h2 id="visit-title">Opening hours</h2>
+          <table id="hours"><caption class="hidden">Opening hours by day, Lagos time</caption><tbody></tbody></table>
+        </div>
+        <div>
+          <h2>Before you come</h2>
+          <dl id="visit-info"></dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p><strong>Bright Smile Dental is a fictional clinic.</strong> Its prices, address and phone number are made up, and no request on this page reaches a real reception.</p>
+      <p>Built with <a href="https://github.com/tensorpass/aiconnect">TensorPass AI Connect</a> by <a href="https://github.com/workflowsbymo">workflowsbymo</a>. <a href="https://github.com/workflowsbymo/ai-dental-front-desk">See the code</a>.</p>
+    </footer>
+  </body>
+</html>

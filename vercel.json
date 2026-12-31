@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/mcp/server-card", "destination": "/api/server-card" }],
+  "headers": [
+    { "source": "/.well-known/ai-catalog.json", "headers": [{ "key": "Content-Type", "value": "application/ai-catalog+json; charset=utf-8" }] }
+  ]
+}
