@@ -26,9 +26,9 @@ A clinic could add a chatbot, but then it pays for every message, and a bot that
 
 ## Run it
 
-**In the browser:** open it in [StackBlitz](https://stackblitz.com/github/workflowsbymo/ai-dental-front-desk?file=public%2Fchat-policy.js), then open the preview in its own tab so AI Wallet can reach it.
+**In the browser:** open it in [StackBlitz](https://stackblitz.com/github/workflowsbymo/ai-dental-front-desk?file=public%2Fchat-policy.js), wait a minute or two for it to install, then open the preview in its own tab so AI Wallet can reach it.
 
-**On your computer**, with Node.js 20 or later:
+**On your computer**, with Node.js 22.13 or later:
 
 ```bash
 npm install
