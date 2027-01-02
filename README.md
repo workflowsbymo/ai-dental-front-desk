@@ -1,8 +1,10 @@
 # AI dental front desk
 
+**Live site:** https://ai-dental-front-desk.onrender.com (free hosting, so the first visit can take a minute to wake up)
+
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/workflowsbymo/ai-dental-front-desk?file=public%2Fchat-policy.js)
 
-A dental clinic website whose chat gives prices, finds open times and takes appointment requests at any hour. It is built with [TensorPass AI Connect](https://github.com/tensorpass/aiconnect), so each answer runs on the visitor's own AI account. The clinic holds no AI key and pays nothing per answer.
+A dental clinic website whose chat gives prices, finds open times and takes appointment requests at any hour. It is built with [TensorPass AI Connect](https://github.com/tensorpass/aiconnect), so a visitor can get a few free answers from TensorPass when they are available, and after that the chat runs on the visitor's own AI account. The clinic holds no AI key and pays nothing per answer.
 
 ![The chat shows the appointment request and waits for the visitor to approve it](docs/approval.png)
 
