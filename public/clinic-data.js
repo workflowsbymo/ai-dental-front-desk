@@ -6,7 +6,7 @@ export const CLINIC = {
   name: 'Bright Smile Dental',
   city: 'Lagos',
   phone: '+234 000 000 0000',
-  currency: 'NGN',
+  currency: 'USD',
   // Lagos keeps UTC+1 all year.
   utcOffsetMinutes: 60,
   // Opening hours by weekday, Sunday first, as minutes after midnight. null is closed.
@@ -17,14 +17,14 @@ export const CLINIC = {
 
 // The tools take a service by its name, because the chat's approval card shows a call's values as they are.
 export const SERVICES = [
-  { name: 'Check-up', priceFrom: 15000, minutes: 30, about: 'An exam of teeth and gums, with X-rays if needed.' },
-  { name: 'Cleaning', priceFrom: 25000, minutes: 30, about: 'Scaling and polishing.' },
-  { name: 'Filling', priceFrom: 30000, minutes: 60, about: 'Tooth-coloured filling, priced per tooth.' },
-  { name: 'Extraction', priceFrom: 35000, minutes: 60, about: 'Removal of one tooth under local anaesthetic.' },
-  { name: 'Root canal', priceFrom: 120000, minutes: 90, about: 'First session. The dentist confirms how many you need.' },
-  { name: 'Whitening', priceFrom: 90000, minutes: 60, about: 'In-clinic whitening, after a check-up.' },
-  { name: 'Braces consultation', priceFrom: 20000, minutes: 30, about: 'Options, timeline and a written quote.' },
-  { name: 'Urgent visit', priceFrom: 20000, minutes: 30, about: 'For pain, swelling or a broken tooth. Treatment is priced separately.' },
+  { name: 'Check-up', priceFrom: 99, minutes: 30, about: 'An exam of teeth and gums, with X-rays if needed.' },
+  { name: 'Cleaning', priceFrom: 120, minutes: 30, about: 'Scaling and polishing.' },
+  { name: 'Filling', priceFrom: 175, minutes: 60, about: 'Tooth-coloured filling, priced per tooth.' },
+  { name: 'Extraction', priceFrom: 200, minutes: 60, about: 'Removal of one tooth under local anaesthetic.' },
+  { name: 'Root canal', priceFrom: 750, minutes: 90, about: 'First session. The dentist confirms how many you need.' },
+  { name: 'Whitening', priceFrom: 350, minutes: 60, about: 'In-clinic whitening, after a check-up.' },
+  { name: 'Braces consultation', priceFrom: 75, minutes: 30, about: 'Options, timeline and a written quote.' },
+  { name: 'Urgent visit', priceFrom: 95, minutes: 30, about: 'For pain, swelling or a broken tooth. Treatment is priced separately.' },
 ];
 
 export const INFO = {
@@ -42,7 +42,7 @@ export const clock = (minutes) => (
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 );
 
-export const naira = (amount) => `₦${amount.toLocaleString('en-NG')}`;
+export const dollars = (amount) => `$${amount.toLocaleString('en-US')}`;
 
 // The clinic's wall clock as a Date read with the getUTC methods, so no visitor's or server's time zone gets in.
 export const clinicClock = (now = new Date()) => new Date(now.getTime() + CLINIC.utcOffsetMinutes * 60_000);

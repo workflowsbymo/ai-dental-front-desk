@@ -1,7 +1,7 @@
 // Gives the chat its settings and draws the parts of the page that come from the clinic's data.
 
 import { approval, guards, instructionsFor, toolLabels } from './chat-policy.js';
-import { clinicClock, clock, hoursOn, CLINIC, INFO, naira, SERVICES, WEEKDAYS } from './clinic-data.js';
+import { clinicClock, clock, hoursOn, CLINIC, dollars, INFO, SERVICES, WEEKDAYS } from './clinic-data.js';
 import { SITE_KEY } from './site-config.js';
 
 const DAY_MS = 86_400_000;
@@ -112,7 +112,7 @@ function drawArch() {
 function drawPrices() {
   byId('price-list').append(...SERVICES.map(({ name, priceFrom, minutes, about }) => element('li', {}, [
     element('h3', { text: name }),
-    element('p', { className: 'price', text: `from ${naira(priceFrom)}` }),
+    element('p', { className: 'price', text: `from ${dollars(priceFrom)}` }),
     element('p', { className: 'about', text: `${about} ${minutes} minutes.` }),
   ])));
 }

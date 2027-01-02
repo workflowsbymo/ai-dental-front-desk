@@ -39,7 +39,7 @@ test('only the request tool can change anything, and every tool has a label', as
 test('prices, hours and policies come from the clinic data', async () => {
   const handle = site();
   const services = await call(handle, 'list_services');
-  assert.deepEqual(services.map(({ price_from_ngn: price }) => price), SERVICES.map(({ priceFrom }) => priceFrom));
+  assert.deepEqual(services.map(({ price_from_usd: price }) => price), SERVICES.map(({ priceFrom }) => priceFrom));
   const hours = await call(handle, 'get_clinic_info', { topic: 'hours' });
   assert.deepEqual([hours.details.today, hours.details.today_hours, hours.details.week.Sunday], ['Monday 2027-01-04', '09:00 to 17:00', 'closed']);
   assert.equal(hours.reception_phone, CLINIC.phone);
